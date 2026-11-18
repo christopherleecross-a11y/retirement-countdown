@@ -106,6 +106,78 @@
   }
   .alt-row .alt-lbl { color: var(--text-dim); font-size: 0.9rem; white-space: nowrap; }
 
+  /* ---- Work days ---- */
+  .wd-section { margin-bottom: 44px; }
+  .wd-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 18px 18px;
+  }
+  .wd-num {
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    line-height: 1.05;
+  }
+  .wd-lbl {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+  }
+  .wd-sub { margin-top: 12px; color: var(--text-dim); font-size: 0.9rem; line-height: 1.5; }
+  .wd-sub strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  details.wd-details {
+    margin-top: 10px;
+    background: var(--bg-card-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: left;
+  }
+  details.wd-details summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 12px 18px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  details.wd-details summary::-webkit-details-marker { display: none; }
+  details.wd-details summary::after { content: " \25BE"; }
+  details.wd-details[open] summary::after { content: " \25B4"; }
+  details.wd-details[open] summary { border-bottom: 1px solid var(--border); color: var(--text); }
+  .wd-body { padding: 10px 18px 16px; overflow-x: auto; }
+  table.wd-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .wd-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .wd-table td { padding: 8px 8px; border-bottom: 1px solid rgba(42, 53, 80, 0.5); vertical-align: middle; }
+  .wd-table td.left { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+  .wd-table th.left { text-align: right; }
+  .wd-table td.basis { color: var(--text-dim); }
+  .wd-table input[type="number"] {
+    width: 64px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    color-scheme: dark;
+  }
+
   /* ---- Done state ---- */
   .done-banner {
     display: none;
@@ -191,13 +263,38 @@
     <div class="tile"><div class="num" id="bSeconds">&ndash;</div><div class="lbl">Seconds</div></div>
   </div>
 
-  <div class="alt-title" id="altTitle">That&rsquo;s also&hellip;</div>
-  <div class="alt-list" id="altList">
-    <div class="alt-row"><span class="alt-num" id="tYears">&ndash;</span><span class="alt-lbl">years</span></div>
-    <div class="alt-row"><span class="alt-num" id="tDays">&ndash;</span><span class="alt-lbl">days</span></div>
-    <div class="alt-row"><span class="alt-num" id="tHours">&ndash;</span><span class="alt-lbl">hours</span></div>
-    <div class="alt-row"><span class="alt-num" id="tMinutes">&ndash;</span><span class="alt-lbl">minutes</span></div>
-    <div class="alt-row"><span class="alt-num" id="tSeconds">&ndash;</span><span class="alt-lbl">seconds</span></div>
+  <div id="altBlock">
+    <div class="alt-title">That&rsquo;s also&hellip;</div>
+    <div class="alt-list">
+      <div class="alt-row"><span class="alt-num" id="tYears">&ndash;</span><span class="alt-lbl">years</span></div>
+      <div class="alt-row"><span class="alt-num" id="tDays">&ndash;</span><span class="alt-lbl">days</span></div>
+      <div class="alt-row"><span class="alt-num" id="tHours">&ndash;</span><span class="alt-lbl">hours</span></div>
+      <div class="alt-row"><span class="alt-num" id="tMinutes">&ndash;</span><span class="alt-lbl">minutes</span></div>
+      <div class="alt-row"><span class="alt-num" id="tSeconds">&ndash;</span><span class="alt-lbl">seconds</span></div>
+    </div>
+  </div>
+
+  <div class="wd-section" id="wdSection">
+    <div class="alt-title">Work days</div>
+    <div class="wd-card">
+      <div class="wd-num" id="wdTotal">&ndash;</div>
+      <div class="wd-lbl">work days left</div>
+      <div class="wd-sub" id="wdSub"></div>
+    </div>
+    <details class="wd-details">
+      <summary>Work days by school year</summary>
+      <div class="wd-body">
+        <table class="wd-table">
+          <thead><tr><th>School year</th><th class="left">Days left</th><th>Based on</th></tr></thead>
+          <tbody id="wdRows"></tbody>
+        </table>
+        <div class="editor-note">
+          A work day comes off the count at 3:30 PM Central. Parent-teacher conference days count as 2.
+          Years without a calendar yet are estimated: change the number of work days for any of those
+          years and the total updates (remembered in this browser).
+        </div>
+      </div>
+    </details>
   </div>
 
   <details class="editor">
@@ -228,32 +325,71 @@
    ================================================================ */
 const DEFAULT_TARGET = "2032-05-14 15:30";
 
+/* ================================================================
+   SCHOOL CALENDARS (Atoka Public Schools)
+   One entry per school year. When a new year's calendar comes out,
+   copy an entry and fill it in. Years without an entry are estimated.
+     firstDay / lastDay : first and last work day of the year (incl. PD days)
+     offDays            : weekdays in between with no work
+     doubleDays         : days that count as 2 (parent-teacher conferences)
+   ================================================================ */
+const SCHOOL_CALENDARS = [
+  {
+    label: "2026–27",
+    firstDay: "2026-08-03",
+    lastDay: "2027-05-14",
+    offDays: [
+      "2026-09-07",                                           // Labor Day
+      "2026-10-09", "2026-10-15", "2026-10-16", "2026-10-30", // Oct no school, fall break, homecoming
+      "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", // Thanksgiving
+      "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25",
+      "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", // Christmas break
+      "2027-01-18",                                           // MLK Day
+      "2027-02-05", "2027-02-08", "2027-02-19", "2027-02-26", // Feb no school, county fair
+      "2027-03-05", "2027-03-12", "2027-03-26",               // Mar no school
+      "2027-03-15", "2027-03-16", "2027-03-17", "2027-03-18", "2027-03-19", // Spring break
+      "2027-04-02", "2027-04-09", "2027-04-16", "2027-04-23", "2027-04-30", // Apr no school
+      "2027-05-07"                                            // May no school
+    ],
+    doubleDays: ["2026-10-08", "2027-03-04"]                  // Parent-teacher conferences
+  }
+];
+const DEFAULT_DAYS_PER_YEAR = 168;   // used for school years without a calendar
+const WORKDAY_END = "15:30";         // a work day comes off the count at this Central time
+
+const $ = (id) => document.getElementById(id);
 const TIME_ZONE = "America/Chicago";
 const STORAGE_KEY = "chrisCrossRetirementTarget";
+const ESTIMATES_KEY = "chrisCrossWorkdayEstimates";
 
 /* ---- Timezone helpers: interpret a wall-clock time in Central Time ---- */
-function tzOffsetMs(utcMs) {
-  // Offset (local - UTC) of TIME_ZONE at the instant utcMs
-  const dtf = new Intl.DateTimeFormat("en-US", {
-    timeZone: TIME_ZONE, hour12: false,
-    year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", second: "2-digit"
-  });
+const centralFmt = new Intl.DateTimeFormat("en-US", {
+  timeZone: TIME_ZONE, hour12: false,
+  year: "numeric", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", second: "2-digit"
+});
+function centralParts(utcMs) {
   const p = {};
-  for (const part of dtf.formatToParts(new Date(utcMs))) p[part.type] = part.value;
-  const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second);
+  for (const part of centralFmt.formatToParts(new Date(utcMs))) p[part.type] = part.value;
+  return { y: +p.year, mo: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute, s: +p.second };
+}
+function tzOffsetMs(utcMs) {
+  // Offset (Central wall clock - UTC) at the instant utcMs
+  const p = centralParts(utcMs);
+  const asUTC = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s);
   return asUTC - Math.floor(utcMs / 1000) * 1000;
 }
-function centralWallTimeToUtcMs(y, mo, d, h, mi) {
-  // Find the UTC instant whose Central wall-clock reading is y-mo-d h:mi
-  let guess = Date.UTC(y, mo - 1, d, h, mi);
-  for (let i = 0; i < 3; i++) guess = Date.UTC(y, mo - 1, d, h, mi) - tzOffsetMs(guess);
+function wallToUtc(p) {
+  // Find the UTC instant whose Central wall-clock reading is p
+  const naive = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s || 0);
+  let guess = naive;
+  for (let i = 0; i < 3; i++) guess = naive - tzOffsetMs(guess);
   return guess;
 }
 function parseWallString(s) {
   const m = s.trim().match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
   if (!m) return null;
-  return centralWallTimeToUtcMs(+m[1], +m[2], +m[3], +m[4], +m[5]);
+  return wallToUtc({ y: +m[1], mo: +m[2], d: +m[3], h: +m[4], mi: +m[5], s: 0 });
 }
 
 /* ---- Target management ---- */
@@ -267,18 +403,7 @@ function getWallString() {
 let targetMs = parseWallString(getWallString());
 
 /* ---- Calendar breakdown (years, months, days, hours, minutes, seconds) ----
-   Computed on the Central Time calendar so the numbers match what
-   Chris sees on his own wall calendar. */
-function centralParts(utcMs) {
-  const dtf = new Intl.DateTimeFormat("en-US", {
-    timeZone: TIME_ZONE, hour12: false,
-    year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", second: "2-digit"
-  });
-  const p = {};
-  for (const part of dtf.formatToParts(new Date(utcMs))) p[part.type] = part.value;
-  return { y: +p.year, mo: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute, s: +p.second };
-}
+   Computed on the Central Time calendar. */
 function daysInMonth(y, mo) { return new Date(Date.UTC(y, mo, 0)).getUTCDate(); }
 function addMonthsWall(p, n) {
   // Add n months to a wall-clock date, clamping the day (Jan 31 + 1mo -> Feb 28/29)
@@ -287,15 +412,10 @@ function addMonthsWall(p, n) {
   const d = Math.min(p.d, daysInMonth(y, mo));
   return { y, mo, d, h: p.h, mi: p.mi, s: p.s };
 }
-function wallToUtc(p) {
-  let guess = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s);
-  for (let i = 0; i < 3; i++) guess = Date.UTC(p.y, p.mo - 1, p.d, p.h, p.mi, p.s) - tzOffsetMs(guess);
-  return guess;
-}
 function breakdown(nowMs, endMs) {
   const start = centralParts(nowMs);
-  // Count whole months between now and target
-  let months = (centralParts(endMs).y - start.y) * 12 + (centralParts(endMs).mo - start.mo);
+  const end = centralParts(endMs);
+  let months = (end.y - start.y) * 12 + (end.mo - start.mo);
   while (months > 0 && wallToUtc(addMonthsWall(start, months)) > endMs) months--;
   while (wallToUtc(addMonthsWall(start, months + 1)) <= endMs) months++;
   const years = Math.floor(months / 12);
@@ -306,6 +426,132 @@ function breakdown(nowMs, endMs) {
   const minutes = Math.floor(rem / 60000); rem -= minutes * 60000;
   const seconds = Math.floor(rem / 1000);
   return { years, months: remMonths, days, hours, minutes, seconds };
+}
+
+/* ---- Work-day counting ----
+   Dates are "YYYY-MM-DD" strings; times are "HH:MM" strings (both compare correctly as text). */
+const pad2 = (n) => String(n).padStart(2, "0");
+function dateStr(y, mo, d) { return y + "-" + pad2(mo) + "-" + pad2(d); }
+function strToUtcDay(s) { return Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)); }
+function utcDayToStr(ms) { const d = new Date(ms); return dateStr(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
+function isWeekday(s) { const w = new Date(strToUtcDay(s)).getUTCDay(); return w >= 1 && w <= 5; }
+function eachDay(from, to, fn) {
+  for (let ms = strToUtcDay(from), end = strToUtcDay(to); ms <= end; ms += 86400000) fn(utcDayToStr(ms));
+}
+function firstMondayOfAugust(y) {
+  let ms = Date.UTC(y, 7, 1);
+  while (new Date(ms).getUTCDay() !== 1) ms += 86400000;
+  return utcDayToStr(ms);
+}
+function secondFridayOfMay(y) {
+  let ms = Date.UTC(y, 4, 1);
+  while (new Date(ms).getUTCDay() !== 5) ms += 86400000;
+  return utcDayToStr(ms + 7 * 86400000);
+}
+function workdayContext(nowMs) {
+  const n = centralParts(nowMs), r = centralParts(targetMs);
+  return {
+    today: dateStr(n.y, n.mo, n.d), nowHM: pad2(n.h) + ":" + pad2(n.mi),
+    retDay: dateStr(r.y, r.mo, r.d), retHM: pad2(r.h) + ":" + pad2(r.mi)
+  };
+}
+function dayStillAhead(day, ctx) {
+  // Is this work day still left? It ends at 3:30 PM, or at the retirement time on retirement day.
+  if (day > ctx.retDay || day < ctx.today) return false;
+  const endHM = (day === ctx.retDay && ctx.retHM < WORKDAY_END) ? ctx.retHM : WORKDAY_END;
+  if (endHM === "00:00") return false;
+  return day > ctx.today || ctx.nowHM < endHM;
+}
+function loadEstimates() {
+  try { return JSON.parse(localStorage.getItem(ESTIMATES_KEY)) || {}; } catch (e) { return {}; }
+}
+function saveEstimates(obj) {
+  try { localStorage.setItem(ESTIMATES_KEY, JSON.stringify(obj)); } catch (e) {}
+}
+let estimates = loadEstimates();
+
+// Build the list of school years from the first calendar through the retirement date.
+function schoolYears() {
+  const ctx = workdayContext(Date.now());
+  const years = SCHOOL_CALENDARS.map(c => ({ kind: "calendar", label: c.label, cal: c,
+                                            start: c.firstDay, end: c.lastDay }));
+  let y = Math.max(...SCHOOL_CALENDARS.map(c => +c.firstDay.slice(0, 4))) + 1;
+  while (firstMondayOfAugust(y) <= ctx.retDay) {
+    years.push({ kind: "estimate", label: y + "–" + String(y + 1).slice(2),
+                 start: firstMondayOfAugust(y), end: secondFridayOfMay(y + 1) });
+    y++;
+  }
+  return years.filter(yr => yr.start <= ctx.retDay);
+}
+function daysPerYear(label) {
+  const v = estimates[label];
+  return (typeof v === "number" && v >= 0) ? v : DEFAULT_DAYS_PER_YEAR;
+}
+function calendarDays(cal, filter) {
+  const off = new Set(cal.offDays), dbl = new Set(cal.doubleDays);
+  let n = 0;
+  eachDay(cal.firstDay, cal.lastDay, d => {
+    if (isWeekday(d) && !off.has(d) && filter(d)) n += dbl.has(d) ? 2 : 1;
+  });
+  return n;
+}
+function workdaysLeft(yr, ctx) {
+  if (yr.kind === "calendar") return calendarDays(yr.cal, d => dayStillAhead(d, ctx));
+  // Estimate: spread the year's total evenly across its weekdays.
+  let all = 0, left = 0;
+  eachDay(yr.start, yr.end, d => {
+    if (!isWeekday(d)) return;
+    all++;
+    if (dayStillAhead(d, ctx)) left++;
+  });
+  return all ? Math.round(daysPerYear(yr.label) * left / all) : 0;
+}
+
+/* ---- Work-day table ---- */
+let years = [];
+function buildWorkdayTable() {
+  years = schoolYears();
+  $("wdRows").innerHTML = years.map((yr, i) => {
+    const basis = yr.kind === "calendar"
+      ? "Your calendar (" + calendarDays(yr.cal, () => true) + " days)"
+      : '<input type="number" min="0" max="260" step="1" data-label="' + yr.label + '" value="' +
+        daysPerYear(yr.label) + '" aria-label="Work days in ' + yr.label + '"> days (estimate)';
+    return '<tr data-row="' + i + '"><td>' + yr.label + '</td><td class="left" data-left="' + i +
+           '">&ndash;</td><td class="basis">' + basis + '</td></tr>';
+  }).join("");
+}
+document.addEventListener("input", (e) => {
+  const lbl = e.target.dataset && e.target.dataset.label;
+  if (!lbl) return;
+  const v = parseInt(e.target.value, 10);
+  if (isNaN(v) || v < 0) delete estimates[lbl]; else estimates[lbl] = v;
+  saveEstimates(estimates);
+  render();
+});
+
+function renderWorkdays(nowMs) {
+  const ctx = workdayContext(nowMs);
+  let total = 0, calLeft = 0, estLeft = 0;
+  const estLabels = [], calLabels = [];
+  years.forEach((yr, i) => {
+    const left = workdaysLeft(yr, ctx);
+    total += left;
+    const row = document.querySelector('[data-row="' + i + '"]');
+    row.style.display = yr.end < ctx.today ? "none" : "";   // hide school years that are over
+    row.querySelector('[data-left="' + i + '"]').textContent = left.toLocaleString("en-US");
+    if (left > 0) {
+      if (yr.kind === "calendar") { calLeft += left; calLabels.push(yr.label); }
+      else { estLeft += left; estLabels.push(yr.label); }
+    }
+  });
+  $("wdTotal").textContent = total.toLocaleString("en-US");
+  const parts = [];
+  if (calLeft) parts.push("<strong>" + calLeft.toLocaleString("en-US") + "</strong> left in " +
+                          calLabels.join(", ") + " (from your calendar)");
+  if (estLeft) parts.push("<strong>" + estLeft.toLocaleString("en-US") + "</strong> estimated for " +
+                          (estLabels.length > 1 ? estLabels[0] + " through " + estLabels[estLabels.length - 1]
+                                                : estLabels[0]));
+  $("wdSub").innerHTML = parts.join(" + ");
 }
 
 /* ---- Formatting ---- */
@@ -321,28 +567,20 @@ function describeTarget(utcMs) {
   const weekday = new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, weekday: "long" })
     .format(new Date(utcMs));
   return weekday + ", " + MONTH_NAMES[p.mo - 1] + " " + p.d + ", " + p.y +
-         " at " + h12 + ":" + String(p.mi).padStart(2, "0") + " " + ampm + " Central Time";
+         " at " + h12 + ":" + pad2(p.mi) + " " + ampm + " Central Time";
 }
 
 /* ---- Render loop ---- */
-const $ = (id) => document.getElementById(id);
 const AVG_YEAR_DAYS = 365.2425; // Gregorian average year
 
 function render() {
   const now = Date.now();
   const diff = targetMs - now;
+  const done = diff <= 0;
 
-  if (diff <= 0) {
-    $("doneBanner").style.display = "block";
-    $("tiles").style.display = "none";
-    $("altList").style.display = "none";
-    $("altTitle").style.display = "none";
-    return;
-  }
-  $("doneBanner").style.display = "none";
-  $("tiles").style.display = "";
-  $("altList").style.display = "";
-  $("altTitle").style.display = "";
+  $("doneBanner").style.display = done ? "block" : "none";
+  for (const id of ["tiles", "altBlock", "wdSection"]) $(id).style.display = done ? "none" : "";
+  if (done) return;
 
   const b = breakdown(now, targetMs);
   $("bYears").textContent = b.years;
@@ -363,6 +601,8 @@ function render() {
   $("tHours").textContent = fmt(totalHours, 3);
   $("tMinutes").textContent = fmt(totalMinutes, 2);
   $("tSeconds").textContent = fmt(Math.round(totalSeconds), 0);
+
+  renderWorkdays(now);
 }
 
 /* ---- Editor wiring ---- */
@@ -374,6 +614,7 @@ function refreshStaticText() {
   $("targetDisplay").textContent = describeTarget(targetMs);
   $("dateInput").value = wallStringToInputValue(getWallString());
   $("defaultDisplay").textContent = describeTarget(parseWallString(DEFAULT_TARGET));
+  buildWorkdayTable();
 }
 $("saveBtn").addEventListener("click", () => {
   const v = $("dateInput").value; // "YYYY-MM-DDTHH:MM"
