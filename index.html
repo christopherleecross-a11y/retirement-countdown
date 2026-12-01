@@ -245,10 +245,211 @@
   .btn-reset:hover { color: var(--text); }
   .editor-note { margin-top: 12px; font-size: 0.78rem; color: var(--text-dim); line-height: 1.5; }
   .saved-msg { color: var(--accent); font-size: 0.85rem; margin-top: 10px; display: none; }
+
+  /* ---- View tabs ---- */
+  [hidden] { display: none !important; }
+  .view-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-card-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 30px;
+  }
+  .view-tabs a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+  .view-tabs a:hover { color: var(--text); }
+  .view-tabs a[aria-current="page"] { background: var(--accent); color: #1a1a1a; }
+  .wrap.wide { max-width: 1120px; }
+
+  /* ---- School calendar ---- */
+  #calendarView {
+    --c-school-bg: #243049; --c-school-fg: #eef2f9;
+    --c-pd-bg: #2b4d86;     --c-pd-fg: #e3ecff;
+    --c-ptc-bg: #5b3d8f;    --c-ptc-fg: #f1e8ff;
+    --c-off-bg: #7a2f33;    --c-off-fg: #ffe5e3;
+    --c-dim-fg: #56627a;
+  }
+  .cal-head h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.25; }
+  .cal-head p { color: var(--text-dim); margin: 6px 0 26px; font-size: 0.95rem; }
+
+  .cal-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
+    text-align: left;
+  }
+  .cal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .cal-card .k {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+  }
+  .cal-card .v { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+  .cal-card .v.big { font-size: 2rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .cal-card .s { color: var(--text-dim); font-size: 0.88rem; margin-top: 4px; line-height: 1.45; }
+
+  .coming {
+    background: var(--bg-card-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 6px 18px;
+    margin-bottom: 26px;
+    text-align: left;
+  }
+  .coming-row {
+    display: grid;
+    grid-template-columns: 14px minmax(150px, 220px) 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(42, 53, 80, 0.6);
+    font-size: 0.92rem;
+  }
+  .coming-row:last-child { border-bottom: none; }
+  .coming-row .when { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .coming-row .rel { color: var(--text-dim); font-size: 0.84rem; white-space: nowrap; }
+  @media (max-width: 600px) {
+    .coming-row { grid-template-columns: 14px 1fr; gap: 2px 10px; }
+    .coming-row .what, .coming-row .rel { grid-column: 2; }
+  }
+
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+  .sw-school { background: var(--c-school-bg); border: 1px solid #3a4867; }
+  .sw-pd { background: var(--c-pd-bg); }
+  .sw-ptc { background: var(--c-ptc-bg); }
+  .sw-off { background: var(--c-off-bg); }
+  .sw-marker { background: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+  .sw-event { background: var(--accent); border-radius: 50%; width: 8px; height: 8px; margin: 2px; }
+  .sw-today { background: transparent; box-shadow: inset 0 0 0 2px #fff; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+    color: var(--text-dim);
+    font-size: 0.84rem;
+    margin-bottom: 18px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+
+  .months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 14px;
+    text-align: left;
+  }
+  .month {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 14px 12px;
+  }
+  .month.current { border-color: var(--accent); }
+  .month-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .month-name { font-weight: 700; font-size: 1rem; }
+  .month-count { color: var(--text-dim); font-size: 0.78rem; text-align: right; }
+  .month-count strong { color: var(--text); font-weight: 600; }
+  .dow, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .dow div {
+    text-align: center;
+    font-size: 0.66rem;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+    padding-bottom: 4px;
+  }
+  .day {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    cursor: default;
+  }
+  .day.empty { visibility: hidden; }
+  .day.k-weekend, .day.k-summer { color: var(--c-dim-fg); }
+  .day.k-school { background: var(--c-school-bg); color: var(--c-school-fg); }
+  .day.k-pd { background: var(--c-pd-bg); color: var(--c-pd-fg); }
+  .day.k-ptc { background: var(--c-ptc-bg); color: var(--c-ptc-fg); }
+  .day.k-off { background: var(--c-off-bg); color: var(--c-off-fg); }
+  .day.past { opacity: 0.42; }
+  .day.marker { box-shadow: inset 0 0 0 2px var(--accent); font-weight: 700; }
+  .day.event::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .day.today { outline: 2px solid #fff; outline-offset: 1px; opacity: 1; font-weight: 700; }
+
+  .month-events { list-style: none; margin-top: 10px; font-size: 0.8rem; display: grid; gap: 4px; }
+  .month-events li { display: flex; gap: 8px; align-items: baseline; line-height: 1.35; }
+  .month-events .swatch { width: 8px; height: 8px; margin: 0; border-radius: 50%; transform: translateY(-1px); }
+  .month-events .d { color: var(--text-dim); white-space: nowrap; min-width: 4.6em; font-variant-numeric: tabular-nums; }
+  .month-events li.past { opacity: 0.5; }
+  .month-summer { color: var(--text-dim); font-size: 0.8rem; margin-top: 10px; }
+
+  .cal-actions { margin-top: 22px; display: flex; justify-content: center; gap: 10px; }
+
+  @media print {
+    @page { margin: 0.35in; }
+    body { background: #fff !important; color: #000; padding: 0; display: block; }
+    .view-tabs, #countdownView, .cal-actions, .cal-cards, .coming-block, .legend-today { display: none !important; }
+    #calendarView {
+      display: block !important; max-width: none;
+      --c-school-bg: #eef1f6; --c-school-fg: #000;
+      --c-pd-bg: #cfe0ff; --c-pd-fg: #000;
+      --c-ptc-bg: #e3d4ff; --c-ptc-fg: #000;
+      --c-off-bg: #ffd0cb; --c-off-fg: #000;
+      --c-dim-fg: #999;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cal-head p, .legend, .month-count, .month-events .d, .dow div, .month-summer { color: #444; }
+    .cal-head h2, .month-count strong { color: #000; }
+    .cal-head p { margin-bottom: 10px; }
+    .months { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .month { background: #fff; border-color: #bbb; color: #000; break-inside: avoid; padding: 8px; }
+    .month.current { border-color: #bbb; }
+    .day { font-size: 0.7rem; }
+    .day.past { opacity: 1; }
+    .day.today { outline: none; font-weight: normal; }
+    .month-events { font-size: 0.68rem; }
+    .month-events li.past { opacity: 1; }
+    .sw-school { border-color: #bbb; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<nav class="view-tabs" aria-label="Views">
+  <a href="#" id="tabCountdown">Countdown</a>
+  <a href="#calendar" id="tabCalendar">School Calendar</a>
+</nav>
+
+<div class="wrap" id="countdownView">
   <h1>Countdown to the Retirement of <span class="accent">Chris&nbsp;Cross</span></h1>
   <p class="target-line">Retiring on <strong id="targetDisplay">&hellip;</strong></p>
 
@@ -317,6 +518,36 @@
   </details>
 </div>
 
+<div class="wrap wide" id="calendarView" hidden>
+  <div class="cal-head">
+    <h2 id="calTitle">School Calendar</h2>
+    <p id="calSub"></p>
+  </div>
+
+  <div class="cal-cards" id="calCards"></div>
+
+  <div class="coming-block">
+    <div class="alt-title">Coming up</div>
+    <div class="coming" id="calComing"></div>
+  </div>
+
+  <div class="legend">
+    <span><i class="swatch sw-school"></i>School day</span>
+    <span><i class="swatch sw-pd"></i>Professional development</span>
+    <span><i class="swatch sw-ptc"></i>Parent-teacher conference (counts as 2)</span>
+    <span><i class="swatch sw-off"></i>No school</span>
+    <span><i class="swatch sw-marker"></i>First / last day of school</span>
+    <span><i class="swatch sw-event"></i>Graduation</span>
+    <span class="legend-today"><i class="swatch sw-today"></i>Today</span>
+  </div>
+
+  <div class="months" id="calMonths"></div>
+
+  <div class="cal-actions">
+    <button class="btn btn-reset" id="printBtn">Print calendar</button>
+  </div>
+</div>
+
 <script>
 /* ================================================================
    EDIT THE DEFAULT RETIREMENT DATE HERE
@@ -327,31 +558,57 @@ const DEFAULT_TARGET = "2032-05-14 15:30";
 
 /* ================================================================
    SCHOOL CALENDARS (Atoka Public Schools)
-   One entry per school year. When a new year's calendar comes out,
+   One entry per school year. Both the School Calendar tab and the
+   work-day counter read from here. When a new year's calendar comes out,
    copy an entry and fill it in. Years without an entry are estimated.
-     firstDay / lastDay : first and last work day of the year (incl. PD days)
-     offDays            : weekdays in between with no work
-     doubleDays         : days that count as 2 (parent-teacher conferences)
+     firstDay / lastDay : first and last WORK day of the year (incl. PD days)
+     events             : dated items; "end" makes it a range (inclusive)
+       type "off"   = no school, no work (weekdays only count)
+       type "pd"    = professional development (work day, no students)
+       type "ptc"   = parent-teacher conference (work day that counts as 2)
+       type "first" / "last" = first / last day of school for students
+       type "event" = note only (e.g., graduation); no effect on counts
    ================================================================ */
 const SCHOOL_CALENDARS = [
   {
     label: "2026–27",
+    name: "Atoka Public Schools",
+    hours: 1175,
+    approved: "March 2026",
     firstDay: "2026-08-03",
     lastDay: "2027-05-14",
-    offDays: [
-      "2026-09-07",                                           // Labor Day
-      "2026-10-09", "2026-10-15", "2026-10-16", "2026-10-30", // Oct no school, fall break, homecoming
-      "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", // Thanksgiving
-      "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25",
-      "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", // Christmas break
-      "2027-01-18",                                           // MLK Day
-      "2027-02-05", "2027-02-08", "2027-02-19", "2027-02-26", // Feb no school, county fair
-      "2027-03-05", "2027-03-12", "2027-03-26",               // Mar no school
-      "2027-03-15", "2027-03-16", "2027-03-17", "2027-03-18", "2027-03-19", // Spring break
-      "2027-04-02", "2027-04-09", "2027-04-16", "2027-04-23", "2027-04-30", // Apr no school
-      "2027-05-07"                                            // May no school
-    ],
-    doubleDays: ["2026-10-08", "2027-03-04"]                  // Parent-teacher conferences
+    events: [
+      { date: "2026-08-03", end: "2026-08-05", type: "pd",    label: "Professional Development" },
+      { date: "2026-08-06",                    type: "first", label: "First Day of School" },
+      { date: "2026-09-07",                    type: "off",   label: "No School – Labor Day" },
+      { date: "2026-10-08",                    type: "ptc",   label: "Parent-Teacher Conference" },
+      { date: "2026-10-09",                    type: "off",   label: "No School" },
+      { date: "2026-10-15", end: "2026-10-16", type: "off",   label: "No School – Fall Break" },
+      { date: "2026-10-30",                    type: "off",   label: "No School – Homecoming" },
+      { date: "2026-11-23", end: "2026-11-27", type: "off",   label: "No School – Thanksgiving Break" },
+      { date: "2026-12-21", end: "2027-01-01", type: "off",   label: "Christmas Break" },
+      { date: "2027-01-04",                    type: "pd",    label: "Professional Development" },
+      { date: "2027-01-18",                    type: "off",   label: "No School – MLK Day" },
+      { date: "2027-02-05",                    type: "off",   label: "No School" },
+      { date: "2027-02-08",                    type: "off",   label: "No School – County Fair" },
+      { date: "2027-02-19",                    type: "off",   label: "No School" },
+      { date: "2027-02-26",                    type: "off",   label: "No School" },
+      { date: "2027-03-04",                    type: "ptc",   label: "Parent-Teacher Conference" },
+      { date: "2027-03-05",                    type: "off",   label: "No School" },
+      { date: "2027-03-12",                    type: "off",   label: "No School" },
+      { date: "2027-03-15", end: "2027-03-19", type: "off",   label: "Spring Break" },
+      { date: "2027-03-26",                    type: "off",   label: "No School" },
+      { date: "2027-04-02",                    type: "off",   label: "No School" },
+      { date: "2027-04-09",                    type: "off",   label: "No School" },
+      { date: "2027-04-16",                    type: "off",   label: "No School" },
+      { date: "2027-04-23",                    type: "off",   label: "No School" },
+      { date: "2027-04-30",                    type: "off",   label: "No School" },
+      { date: "2027-05-07",                    type: "off",   label: "No School" },
+      { date: "2027-05-10",                    type: "event", label: "8th Grade Graduation" },
+      { date: "2027-05-13",                    type: "last",  label: "Last Day of School" },
+      { date: "2027-05-14",                    type: "pd",    label: "Professional Development" },
+      { date: "2027-05-14",                    type: "event", label: "High School Graduation" }
+    ]
   }
 ];
 const DEFAULT_DAYS_PER_YEAR = 168;   // used for school years without a calendar
@@ -448,6 +705,20 @@ function secondFridayOfMay(y) {
   while (new Date(ms).getUTCDay() !== 5) ms += 86400000;
   return utcDayToStr(ms + 7 * 86400000);
 }
+// Expand each calendar's events into quick lookups: no-work days, double days, events by date.
+function prepareCalendar(cal) {
+  cal._off = new Set(); cal._dbl = new Set(); cal._byDay = new Map();
+  for (const ev of cal.events) {
+    eachDay(ev.date, ev.end || ev.date, d => {
+      if (!cal._byDay.has(d)) cal._byDay.set(d, []);
+      cal._byDay.get(d).push(ev);
+      if (ev.type === "off" && isWeekday(d)) cal._off.add(d);
+      if (ev.type === "ptc") cal._dbl.add(d);
+    });
+  }
+}
+SCHOOL_CALENDARS.forEach(prepareCalendar);
+
 function workdayContext(nowMs) {
   const n = centralParts(nowMs), r = centralParts(targetMs);
   return {
@@ -488,10 +759,9 @@ function daysPerYear(label) {
   return (typeof v === "number" && v >= 0) ? v : DEFAULT_DAYS_PER_YEAR;
 }
 function calendarDays(cal, filter) {
-  const off = new Set(cal.offDays), dbl = new Set(cal.doubleDays);
   let n = 0;
   eachDay(cal.firstDay, cal.lastDay, d => {
-    if (isWeekday(d) && !off.has(d) && filter(d)) n += dbl.has(d) ? 2 : 1;
+    if (isWeekday(d) && !cal._off.has(d) && filter(d)) n += cal._dbl.has(d) ? 2 : 1;
   });
   return n;
 }
@@ -634,7 +904,195 @@ $("resetBtn").addEventListener("click", () => {
   render();
 });
 
+/* ================================================================
+   SCHOOL CALENDAR TAB
+   ================================================================ */
+const MONTH_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW_SHORT = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const DOW_LONG = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const TYPE_SWATCH = { off: "sw-off", pd: "sw-pd", ptc: "sw-ptc", first: "sw-marker", last: "sw-marker", event: "sw-event" };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+function dowOf(ds) { return new Date(strToUtcDay(ds)).getUTCDay(); }
+function shortDate(ds) {   // "Mon, Dec 21"
+  return DOW_SHORT[dowOf(ds)] + ", " + MONTH_SHORT[+ds.slice(5, 7) - 1] + " " + (+ds.slice(8, 10));
+}
+function longDate(ds) {    // "Monday, December 21"
+  return DOW_LONG[dowOf(ds)] + ", " + MONTH_NAMES[+ds.slice(5, 7) - 1] + " " + (+ds.slice(8, 10));
+}
+function rangeText(a, b) { return (!b || a === b) ? shortDate(a) : shortDate(a) + " – " + shortDate(b); }
+function daysBetween(a, b) { return Math.round((strToUtcDay(b) - strToUtcDay(a)) / 86400000); }
+function eventText(ev) { return ev.type === "ptc" ? ev.label + " (counts as 2)" : ev.label; }
+
+function dayInfo(cal, d) {
+  const evs = cal._byDay.get(d) || [];
+  const wk = isWeekday(d);
+  const inYear = d >= cal.firstDay && d <= cal.lastDay;
+  let kind;
+  if (!wk) kind = "weekend";
+  else if (!inYear) kind = "summer";
+  else if (cal._off.has(d)) kind = "off";
+  else if (cal._dbl.has(d)) kind = "ptc";
+  else if (evs.some(e => e.type === "pd")) kind = "pd";
+  else kind = "school";
+  const work = (wk && inYear && !cal._off.has(d)) ? (cal._dbl.has(d) ? 2 : 1) : 0;
+  return {
+    kind, evs, work,
+    marker: evs.some(e => e.type === "first" || e.type === "last"),
+    event: evs.some(e => e.type === "event")
+  };
+}
+const KIND_TEXT = { weekend: "Weekend", summer: "Summer break", off: "No school", ptc: "Parent-teacher conference (counts as 2)",
+                    pd: "Professional development (work day, no students)", school: "School day" };
+
+function activeCalendar(today) {
+  // The school year whose July–June span contains today; otherwise the next one, otherwise the latest.
+  const spanEnd = cal => (+cal.firstDay.slice(0, 4) + 1) + "-06-30";
+  return SCHOOL_CALENDARS.find(c => today <= spanEnd(c)) || SCHOOL_CALENDARS[SCHOOL_CALENDARS.length - 1];
+}
+
+function renderCalendar() {
+  const base = workdayContext(Date.now());
+  const ctx = Object.assign({}, base, { retDay: "9999-12-31", retHM: "23:59" }); // ignore retirement here
+  const today = ctx.today;
+  const cal = activeCalendar(today);
+  const startYear = +cal.firstDay.slice(0, 4);
+  const totalDays = calendarDays(cal, () => true);
+
+  $("calTitle").textContent = cal.label + " School Calendar";
+  $("calSub").textContent = cal.name + " · " + totalDays + " days · " +
+    (cal.hours ? cal.hours.toLocaleString("en-US") + " hours · " : "") +
+    (cal.approved ? "Approved " + cal.approved : "");
+
+  /* ---- Summary cards ---- */
+  const t = dayInfo(cal, today);
+  let todayStatus = KIND_TEXT[t.kind];
+  const todayOff = t.evs.find(e => e.type === "off");
+  if (todayOff) todayStatus = todayOff.label;
+  const extra = t.evs.filter(e => e.type === "first" || e.type === "last" || e.type === "event").map(e => e.label);
+  if (extra.length) todayStatus += " · " + extra.join(" · ");
+  if (today < cal.firstDay && isWeekday(today) && t.kind === "summer") todayStatus = "Summer break";
+
+  // Next day off: first no-school weekday after today (skipping the rest of a break you're already on).
+  let searchFrom = utcDayToStr(strToUtcDay(today) + 86400000);
+  if (todayOff && todayOff.end) searchFrom = utcDayToStr(strToUtcDay(todayOff.end) + 86400000);
+  let nextOff = null;
+  if (searchFrom <= cal.lastDay) {
+    eachDay(searchFrom < cal.firstDay ? cal.firstDay : searchFrom, cal.lastDay, d => {
+      if (!nextOff && cal._off.has(d)) nextOff = d;
+    });
+  }
+  let nextOffHtml;
+  if (nextOff) {
+    const ev = (cal._byDay.get(nextOff) || []).find(e => e.type === "off");
+    const workBefore = calendarDays(cal, d => d < nextOff && dayStillAhead(d, ctx));
+    nextOffHtml = '<div class="v">' + esc(rangeText(ev.date >= searchFrom ? ev.date : nextOff, ev.end)) + '</div>' +
+      '<div class="s">' + esc(ev.label) + ' · ' +
+      (workBefore === 0 ? "no work days before it" : workBefore + " work day" + (workBefore === 1 ? "" : "s") + " before it") + '</div>';
+  } else {
+    nextOffHtml = '<div class="v">Summer break</div><div class="s">No more scheduled days off this school year.</div>';
+  }
+
+  const leftThisYear = calendarDays(cal, d => dayStillAhead(d, ctx));
+  const lastEv = cal.events.find(e => e.type === "last");
+  $("calCards").innerHTML =
+    '<div class="cal-card"><div class="k">Today</div><div class="v">' + esc(longDate(today)) + '</div>' +
+      '<div class="s">' + esc(todayStatus) + '</div></div>' +
+    '<div class="cal-card"><div class="k">Next day off</div>' + nextOffHtml + '</div>' +
+    '<div class="cal-card"><div class="k">Work days left in ' + esc(cal.label) + '</div>' +
+      '<div class="v big">' + leftThisYear + '</div>' +
+      '<div class="s">' + (lastEv ? "Last day of school " + esc(shortDate(lastEv.date)) + " · " : "") +
+      "last work day " + esc(shortDate(cal.lastDay)) + '</div></div>';
+
+  /* ---- Coming up ---- */
+  const upcoming = cal.events
+    .filter(e => (e.end || e.date) >= today)
+    .sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0)
+    .slice(0, 6);
+  $("calComing").innerHTML = upcoming.length ? upcoming.map(e => {
+    const n = daysBetween(today, e.date);
+    const rel = e.date <= today ? (e.end && e.end > today ? "Happening now" : "Today")
+              : n === 1 ? "Tomorrow" : "in " + n + " days";
+    return '<div class="coming-row"><i class="swatch ' + TYPE_SWATCH[e.type] + '"></i>' +
+      '<span class="when">' + esc(rangeText(e.date, e.end)) + '</span>' +
+      '<span class="what">' + esc(eventText(e)) + '</span>' +
+      '<span class="rel">' + rel + '</span></div>';
+  }).join("") : '<div class="coming-row"><i></i><span class="what">Nothing else scheduled this school year.</span></div>';
+
+  /* ---- Month grids (July through June) ---- */
+  let html = "";
+  for (let i = 0; i < 12; i++) {
+    const y = startYear + (i >= 6 ? 1 : 0);
+    const mo = ((6 + i) % 12) + 1;
+    const mFirst = dateStr(y, mo, 1), mLast = dateStr(y, mo, daysInMonth(y, mo));
+    const isCurrent = today >= mFirst && today <= mLast;
+    let cells = "";
+    for (let k = 0; k < dowOf(mFirst); k++) cells += '<div class="day empty"></div>';
+    let work = 0, left = 0;
+    eachDay(mFirst, mLast, d => {
+      const info = dayInfo(cal, d);
+      work += info.work;
+      if (info.work && dayStillAhead(d, ctx)) left += info.work;
+      const cls = ["day", "k-" + info.kind];
+      if (info.marker) cls.push("marker");
+      if (info.event) cls.push("event");
+      if (d < today) cls.push("past");
+      if (d === today) cls.push("today");
+      const labels = info.evs.length ? info.evs.map(eventText).join(" · ") : KIND_TEXT[info.kind];
+      const tip = longDate(d) + " — " + labels;
+      cells += '<div class="' + cls.join(" ") + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
+               (+d.slice(8, 10)) + '</div>';
+    });
+
+    // Events in this month, clipped to the month (like the printed calendar)
+    const evs = cal.events
+      .filter(e => e.date <= mLast && (e.end || e.date) >= mFirst)
+      .map(e => {
+        const a = e.date < mFirst ? mFirst : e.date;
+        const b = (e.end || e.date) > mLast ? mLast : (e.end || e.date);
+        return { e, a, b };
+      })
+      .sort((p, q) => p.a < q.a ? -1 : p.a > q.a ? 1 : 0);
+    const evList = evs.length
+      ? '<ul class="month-events">' + evs.map(({ e, a, b }) => {
+          const dtxt = a === b ? DOW_SHORT[dowOf(a)] + " " + (+a.slice(8, 10))
+                               : (+a.slice(8, 10)) + "–" + (+b.slice(8, 10));
+          return '<li class="' + (b < today ? "past" : "") + '"><i class="swatch ' + TYPE_SWATCH[e.type] + '"></i>' +
+                 '<span class="d">' + dtxt + '</span><span>' + esc(eventText(e)) + '</span></li>';
+        }).join("") + '</ul>'
+      : (work ? "" : '<div class="month-summer">Summer</div>');
+
+    const countTxt = work
+      ? '<strong>' + work + '</strong> work days' + (isCurrent && left !== work ? ' · <strong>' + left + '</strong> left' : '')
+      : '';
+    html += '<section class="month' + (isCurrent ? " current" : "") + '" aria-label="' + MONTH_NAMES[mo - 1] + ' ' + y + '">' +
+      '<div class="month-head"><span class="month-name">' + MONTH_NAMES[mo - 1] + ' ' + y + '</span>' +
+      '<span class="month-count">' + countTxt + '</span></div>' +
+      '<div class="dow">' + ["S","M","T","W","T","F","S"].map(x => '<div>' + x + '</div>').join("") + '</div>' +
+      '<div class="days">' + cells + '</div>' + evList + '</section>';
+  }
+  $("calMonths").innerHTML = html;
+}
+
+/* ---- View switching: plain link = countdown, #calendar = school calendar ---- */
+function showView() {
+  const cal = location.hash === "#calendar";
+  $("countdownView").hidden = cal;
+  $("calendarView").hidden = !cal;
+  $("tabCountdown").removeAttribute("aria-current");
+  $("tabCalendar").removeAttribute("aria-current");
+  $(cal ? "tabCalendar" : "tabCountdown").setAttribute("aria-current", "page");
+  document.title = cal ? "School Calendar · Chris Cross" : "Countdown to the Retirement of Chris Cross";
+  if (cal) renderCalendar();
+}
+window.addEventListener("hashchange", showView);
+$("printBtn").addEventListener("click", () => window.print());
+setInterval(() => { if (!$("calendarView").hidden) renderCalendar(); }, 60000);
+
 refreshStaticText();
+showView();
 render();
 setInterval(render, 200);
 </script>
